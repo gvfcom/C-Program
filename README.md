@@ -1,37 +1,43 @@
-# C-Program
-C command prompt program to get students' name, student ID, tests grades, average grade, and display them in CMD.
+# Student Grades in C
 
-# Instructions
-Compile it using your favorite C interpreter, such as CodeBlocks, or via command prompt as long as a C compiler is installed:
+[![CI](https://github.com/gvfcom/C-Program/actions/workflows/ci.yml/badge.svg)](https://github.com/gvfcom/C-Program/actions/workflows/ci.yml)
 
-1. Download the ```C-Program.c``` file to your desktop
+A command-line program that reads a list of students with two grades each and prints their averages. One of my first C projects.
 
-2. Open CMD and type this in:
-```gcc -o C-Program C-Program.c```
+```text
+Number of students: 1
 
-3. Then type this:
-```./C-Program```
+Student 1 of 1
+  Name: Ana Souza
+  Student ID: 101
+  Grade 1: 8
+  Grade 2: 9
 
-4. Insert each of the following and press ```Enter``` each time:
+ID          Name                          Average
+101         Ana Souza                        8.50
+```
 
-   4.1. Number of students
-   
-   4.2. Students
-   
-        4.2.n. Student n
-        
-               4.2.n.1. Student n's name
-        
-               4.2.n.2. Student n's student ID
-        
-               4.2.n.3. Student n's grade #1
-        
-               4.1.n.4. Student n's grade #2
+## Run it
 
-5. A list containing all of the students' information should be displayed in a tabulated format, like this:
+With GCC or Clang on Linux or macOS:
 
-   (Name) | (Student ID) | (Average Grade)
-   ------ | ------------ | -------------
-   N's Name | N's Student ID | N's Average Grade
+```bash
+git clone https://github.com/gvfcom/C-Program.git
+cd C-Program
+make
+./C-Program
+```
 
-Have fun!
+## What it practices
+
+- **Dynamic memory:** the list of students is allocated for the number entered, then freed.
+- **Safe input:** every answer is read as a line with a size limit, then checked. A wrong answer is asked again, and a long one cannot overflow the buffer.
+- **Structs and functions**, with input handling kept apart from the rest.
+
+## Tests
+
+```bash
+make test
+```
+
+The program is compiled with strict warnings and with the address and undefined behavior sanitizers, which report memory errors while the tests run. GitHub Actions does this on every pull request.
